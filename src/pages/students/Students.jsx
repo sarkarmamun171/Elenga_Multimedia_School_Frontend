@@ -1,16 +1,17 @@
+
 import { useEffect, useState } from "react";
 import axios from "axios";
 
 function Students() {
-
     const [students, setStudents] = useState([]);
-
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState("");
 
     const [showForm, setShowForm] = useState(false);
+    const [showView, setShowView] = useState(false);
 
     const [editingStudent, setEditingStudent] = useState(null);
+    const [viewingStudent, setViewingStudent] = useState(null);
 
     const [formData, setFormData] = useState({
         name: "",
@@ -20,20 +21,23 @@ function Students() {
         roll_number: "",
     });
 
+    // =========================
+    // API URL
+    // =========================
+
+    const API_URL = import.meta.env.VITE_API_URL;
 
     // =========================
     // GET Students
     // =========================
 
     const fetchStudents = async () => {
-
         try {
-
             setLoading(true);
             setError("");
 
             const response = await axios.get(
-                `${import.meta.env.VITE_API_URL}/students`,
+                `${API_URL}/students`,
                 {
                     headers: {
                         Accept: "application/json",
@@ -44,46 +48,38 @@ function Students() {
             setStudents(response.data.data);
 
         } catch (error) {
-
             console.error(error);
 
-            setError("Failed to load students.");
+            setError(
+                error.response?.data?.message ||
+                "Failed to load students."
+            );
 
         } finally {
-
             setLoading(false);
-
         }
     };
-
 
     useEffect(() => {
         fetchStudents();
     }, []);
-
 
     // =========================
     // Input Change
     // =========================
 
     const handleChange = (e) => {
-
         setFormData({
             ...formData,
             [e.target.name]: e.target.value,
         });
-
     };
 
-
     // =========================
-    // Open Add Form
+    // Reset Form
     // =========================
 
-    const handleAddStudent = () => {
-
-        setEditingStudent(null);
-
+    const resetForm = () => {
         setFormData({
             name: "",
             email: "",
@@ -92,16 +88,26 @@ function Students() {
             roll_number: "",
         });
 
-        setShowForm(true);
+        setEditingStudent(null);
     };
 
+    // =========================
+    // Open Add Form
+    // =========================
+
+    const handleAddStudent = () => {
+        resetForm();
+
+        setError("");
+        setShowForm(true);
+        setShowView(false);
+    };
 
     // =========================
     // Open Edit Form
     // =========================
 
     const handleEdit = (student) => {
-
         setEditingStudent(student);
 
         setFormData({
@@ -112,26 +118,61 @@ function Students() {
             roll_number: student.roll_number || "",
         });
 
+        setError("");
         setShowForm(true);
+        setShowView(false);
     };
 
+    // =========================
+    // View Student
+    // =========================
+
+    const handleView = async (student) => {
+        try {
+            setError("");
+
+            const response = await axios.get(
+                `${API_URL}/students/${student.id}`,
+                {
+                    headers: {
+                        Accept: "application/json",
+                    },
+                }
+            );
+
+            setViewingStudent(response.data.data);
+
+            setShowView(true);
+            setShowForm(false);
+
+        } catch (error) {
+            console.error("View student error:", error);
+
+            setError(
+                error.response?.data?.message ||
+                "Failed to load student details."
+            );
+        }
+    };
 
     // =========================
-    // Create / Update
+    // Create / Update Student
     // =========================
 
     const handleSubmit = async (e) => {
-
         e.preventDefault();
 
         try {
+            setError("");
 
             if (editingStudent) {
 
+                // =========================
                 // UPDATE
+                // =========================
 
                 const response = await axios.put(
-                    `${import.meta.env.VITE_API_URL}/students/${editingStudent.id}`,
+                    `${API_URL}/students/${editingStudent.id}`,
                     formData,
                     {
                         headers: {
@@ -141,14 +182,19 @@ function Students() {
                     }
                 );
 
-                console.log(response.data);
+                console.log(
+                    "Student updated:",
+                    response.data
+                );
 
             } else {
 
+                // =========================
                 // CREATE
+                // =========================
 
                 const response = await axios.post(
-                    `${import.meta.env.VITE_API_URL}/students`,
+                    `${API_URL}/students`,
                     formData,
                     {
                         headers: {
@@ -158,27 +204,21 @@ function Students() {
                     }
                 );
 
-                console.log(response.data);
+                console.log(
+                    "Student created:",
+                    response.data
+                );
             }
 
+            // Reset
 
-            // Reset Form
-
-            setFormData({
-                name: "",
-                email: "",
-                phone: "",
-                class_name: "",
-                roll_number: "",
-            });
-
-            setEditingStudent(null);
+            resetForm();
 
             setShowForm(false);
 
-            // Refresh table
+            // Refresh students
 
-            fetchStudents();
+            await fetchStudents();
 
         } catch (error) {
 
@@ -187,12 +227,14 @@ function Students() {
                 error
             );
 
+            // Laravel validation errors
+
             if (error.response?.data?.errors) {
 
                 console.log(
+                    "Validation Errors:",
                     error.response.data.errors
                 );
-
             }
 
             setError(
@@ -201,7 +243,6 @@ function Students() {
             );
         }
     };
-
 
     // =========================
     // Delete Student
@@ -219,8 +260,10 @@ function Students() {
 
         try {
 
+            setError("");
+
             const response = await axios.delete(
-                `${import.meta.env.VITE_API_URL}/students/${id}`,
+                `${API_URL}/students/${id}`,
                 {
                     headers: {
                         Accept: "application/json",
@@ -228,11 +271,12 @@ function Students() {
                 }
             );
 
-            console.log(response.data);
+            console.log(
+                "Student deleted:",
+                response.data
+            );
 
-            // Refresh table
-
-            fetchStudents();
+            await fetchStudents();
 
         } catch (error) {
 
@@ -248,11 +292,34 @@ function Students() {
         }
     };
 
+    // =========================
+    // Close Form
+    // =========================
+
+    const handleCloseForm = () => {
+        setShowForm(false);
+        resetForm();
+    };
+
+    // =========================
+    // Close View
+    // =========================
+
+    const handleCloseView = () => {
+        setShowView(false);
+        setViewingStudent(null);
+    };
+
+    // =========================
+    // JSX
+    // =========================
 
     return (
         <div>
 
-            {/* ================= Header ================= */}
+            {/* =========================
+                Header
+            ========================= */}
 
             <div className="flex justify-between items-center mb-6">
 
@@ -268,7 +335,6 @@ function Students() {
 
                 </div>
 
-
                 <button
                     onClick={handleAddStudent}
                     className="bg-blue-600 text-white px-5 py-2 rounded-lg hover:bg-blue-700"
@@ -279,18 +345,24 @@ function Students() {
             </div>
 
 
-            {/* ================= Error ================= */}
+            {/* =========================
+                Error
+            ========================= */}
 
             {error && (
 
                 <div className="mb-4 rounded-lg bg-red-100 px-4 py-3 text-red-700">
+
                     {error}
+
                 </div>
 
             )}
 
 
-            {/* ================= Student Form ================= */}
+            {/* =========================
+                Student Form
+            ========================= */}
 
             {showForm && (
 
@@ -307,12 +379,8 @@ function Students() {
 
                         </h2>
 
-
                         <button
-                            onClick={() => {
-                                setShowForm(false);
-                                setEditingStudent(null);
-                            }}
+                            onClick={handleCloseForm}
                             className="text-gray-500 hover:text-red-500 text-xl"
                         >
                             ✕
@@ -339,6 +407,7 @@ function Students() {
                                     value={formData.name}
                                     onChange={handleChange}
                                     className="w-full border rounded-lg px-4 py-2"
+                                    placeholder="Enter student name"
                                     required
                                 />
 
@@ -359,6 +428,7 @@ function Students() {
                                     value={formData.email}
                                     onChange={handleChange}
                                     className="w-full border rounded-lg px-4 py-2"
+                                    placeholder="Enter email"
                                 />
 
                             </div>
@@ -378,6 +448,7 @@ function Students() {
                                     value={formData.phone}
                                     onChange={handleChange}
                                     className="w-full border rounded-lg px-4 py-2"
+                                    placeholder="Enter phone number"
                                 />
 
                             </div>
@@ -397,6 +468,7 @@ function Students() {
                                     value={formData.class_name}
                                     onChange={handleChange}
                                     className="w-full border rounded-lg px-4 py-2"
+                                    placeholder="Example: Class 6"
                                     required
                                 />
 
@@ -417,6 +489,7 @@ function Students() {
                                     value={formData.roll_number}
                                     onChange={handleChange}
                                     className="w-full border rounded-lg px-4 py-2"
+                                    placeholder="Enter roll number"
                                 />
 
                             </div>
@@ -430,15 +503,11 @@ function Students() {
 
                             <button
                                 type="button"
-                                onClick={() => {
-                                    setShowForm(false);
-                                    setEditingStudent(null);
-                                }}
-                                className="px-5 py-2 rounded-lg border"
+                                onClick={handleCloseForm}
+                                className="px-5 py-2 rounded-lg border hover:bg-gray-100"
                             >
                                 Cancel
                             </button>
-
 
                             <button
                                 type="submit"
@@ -461,9 +530,109 @@ function Students() {
             )}
 
 
-            {/* ================= Student Table ================= */}
+            {/* =========================
+                View Student
+            ========================= */}
 
-            <div className="bg-white rounded-lg shadow overflow-hidden">
+            {showView && viewingStudent && (
+
+                <div className="bg-white rounded-lg shadow p-6 mb-6">
+
+                    <div className="flex justify-between items-center mb-5">
+
+                        <h2 className="text-xl font-semibold">
+                            Student Details
+                        </h2>
+
+                        <button
+                            onClick={handleCloseView}
+                            className="text-gray-500 hover:text-red-500 text-xl"
+                        >
+                            ✕
+                        </button>
+
+                    </div>
+
+
+                    <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+
+                        <div>
+                            <p className="text-sm text-gray-500">
+                                ID
+                            </p>
+
+                            <p className="font-semibold">
+                                {viewingStudent.id}
+                            </p>
+                        </div>
+
+
+                        <div>
+                            <p className="text-sm text-gray-500">
+                                Name
+                            </p>
+
+                            <p className="font-semibold">
+                                {viewingStudent.name}
+                            </p>
+                        </div>
+
+
+                        <div>
+                            <p className="text-sm text-gray-500">
+                                Email
+                            </p>
+
+                            <p className="font-semibold">
+                                {viewingStudent.email || "-"}
+                            </p>
+                        </div>
+
+
+                        <div>
+                            <p className="text-sm text-gray-500">
+                                Phone
+                            </p>
+
+                            <p className="font-semibold">
+                                {viewingStudent.phone || "-"}
+                            </p>
+                        </div>
+
+
+                        <div>
+                            <p className="text-sm text-gray-500">
+                                Class
+                            </p>
+
+                            <p className="font-semibold">
+                                {viewingStudent.class_name}
+                            </p>
+                        </div>
+
+
+                        <div>
+                            <p className="text-sm text-gray-500">
+                                Roll Number
+                            </p>
+
+                            <p className="font-semibold">
+                                {viewingStudent.roll_number || "-"}
+                            </p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            )}
+
+
+            {/* =========================
+                Student Table
+            ========================= */}
+
+            <div className="bg-white rounded-lg shadow overflow-x-auto">
 
                 <table className="w-full">
 
@@ -486,10 +655,10 @@ function Students() {
                             <th className="px-6 py-3 text-left text-sm font-semibold">
                                 Class
                             </th>
-                                 <th className="px-6 py-3 text-left text-sm font-semibold">
+
+                            <th className="px-6 py-3 text-left text-sm font-semibold">
                                 Roll Number
                             </th>
-
 
                             <th className="px-6 py-3 text-left text-sm font-semibold">
                                 Phone
@@ -506,12 +675,14 @@ function Students() {
 
                     <tbody>
 
+                        {/* Loading */}
+
                         {loading && (
 
                             <tr>
 
                                 <td
-                                    colSpan="6"
+                                    colSpan="7"
                                     className="px-6 py-8 text-center text-gray-500"
                                 >
                                     Loading students...
@@ -522,12 +693,14 @@ function Students() {
                         )}
 
 
+                        {/* Students */}
+
                         {!loading &&
                             students.map((student) => (
 
                                 <tr
                                     key={student.id}
-                                    className="border-t"
+                                    className="border-t hover:bg-gray-50"
                                 >
 
                                     <td className="px-6 py-4 text-sm">
@@ -545,16 +718,28 @@ function Students() {
                                     <td className="px-6 py-4 text-sm">
                                         {student.class_name}
                                     </td>
-                                                                        <td className="px-6 py-4 text-sm">
-                                        {student.roll_number}
+
+                                    <td className="px-6 py-4 text-sm">
+                                        {student.roll_number || "-"}
                                     </td>
 
                                     <td className="px-6 py-4 text-sm">
                                         {student.phone || "-"}
                                     </td>
 
+                                    <td className="px-6 py-4 text-sm whitespace-nowrap">
 
-                                    <td className="px-6 py-4 text-sm">
+                                        {/* View */}
+
+                                        <button
+                                            onClick={() =>
+                                                handleView(student)
+                                            }
+                                            className="mr-2 rounded bg-green-500 px-3 py-1 text-white hover:bg-green-600"
+                                        >
+                                            View
+                                        </button>
+
 
                                         {/* Edit */}
 
@@ -586,6 +771,8 @@ function Students() {
                             ))}
 
 
+                        {/* Empty */}
+
                         {!loading &&
                             students.length === 0 &&
                             !error && (
@@ -593,7 +780,7 @@ function Students() {
                                 <tr>
 
                                     <td
-                                        colSpan="6"
+                                        colSpan="7"
                                         className="px-6 py-8 text-center text-gray-500"
                                     >
                                         No students found.
@@ -614,3 +801,4 @@ function Students() {
 }
 
 export default Students;
+
