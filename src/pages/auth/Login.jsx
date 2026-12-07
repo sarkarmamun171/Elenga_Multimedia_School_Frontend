@@ -1,14 +1,19 @@
+
 import { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import api from "../../api/axios";
 
 function Login() {
   const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
     email: "",
     password: "",
   });
+
   const [loading, setLoading] = useState(false);
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState("");
 
   const handleChange = (e) => {
     setFormData({
@@ -20,81 +25,140 @@ function Login() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     setLoading(true);
+    setError("");
 
     try {
       const response = await api.post("/login", formData);
-      console.log("API Response:", response.data); // ব্যাকএন্ড কী ডাটা পাঠাচ্ছে তা Console-এ দেখার জন্য
 
-      // ব্যাকএন্ডের Response অনুযায়ী Token ও User বের করে নিন
-      const token = response.data.token || response.data.access_token || response.data?.data?.token;
-      const user = response.data.user || response.data?.data?.user;
+      const { token, user } = response.data;
 
-      if (token) {
-        localStorage.setItem("token", token);
-        if (user) {
-          localStorage.setItem("user", JSON.stringify(user));
-        }
-        navigate("/dashboard");
-      } else {
-        alert("Token missing in response!");
+      if (!token) {
+        throw new Error("Authentication token not found.");
       }
+
+      localStorage.setItem("token", token);
+      localStorage.setItem("user", JSON.stringify(user));
+
+      navigate("/dashboard");
+
     } catch (error) {
-      console.error("Login Error:", error);
-      const errorMessage =
+      setError(
         error.response?.data?.message ||
         error.message ||
-        "Login failed! Please check server/network.";
-      alert(errorMessage);
+        "Login failed. Please try again."
+      );
     } finally {
       setLoading(false);
     }
   };
 
   return (
-    <div className="min-h-screen bg-slate-100 flex items-center justify-center px-4">
-      <div className="w-full max-w-md bg-white shadow-xl rounded-2xl p-8">
-        <div className="text-center mb-8">
-          <h1 className="text-3xl font-bold text-blue-600">
+    <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4">
+
+      <div className="w-full max-w-5xl bg-white rounded-3xl shadow-2xl overflow-hidden grid md:grid-cols-2">
+
+        {/* Left Side */}
+        <div className="hidden md:flex bg-blue-700 text-white flex-col justify-center p-12">
+
+          <div className="text-5xl mb-6">🎓</div>
+
+          <h1 className="text-4xl font-bold leading-tight">
             Elenga Multimedia School
           </h1>
-          <p className="text-gray-500 mt-2">School Management System</p>
+
+          <p className="mt-5 text-blue-100 text-lg">
+            Welcome to our School Management System.
+            Manage your academic activities from one place.
+          </p>
+
+          <div className="mt-12 border-t border-blue-500 pt-6">
+            <p className="text-sm text-blue-200">
+              Education • Excellence • Future
+            </p>
+          </div>
+
         </div>
 
-        <form onSubmit={handleSubmit}>
-          <div className="mb-5">
-            <label className="block text-gray-700 mb-2">Email</label>
-            <input
-              type="email"
-              name="email"
-              required
-              value={formData.email}
-              onChange={handleChange}
-              placeholder="Enter your email"
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
+        {/* Right Side */}
+        <div className="p-8 md:p-12">
+
+          <div className="mb-8">
+            <div className="md:hidden text-4xl mb-4">🎓</div>
+
+            <h2 className="text-3xl font-bold text-slate-800">
+              Welcome Back!
+            </h2>
+
+            <p className="text-slate-500 mt-2">
+              Please login to your account.
+            </p>
           </div>
 
-          <div className="mb-6">
-            <label className="block text-gray-700 mb-2">Password</label>
-            <input
-              type="password"
-              name="password"
-              required
-              value={formData.password}
-              onChange={handleChange}
-              placeholder="Enter your password"
-              className="w-full border border-gray-300 rounded-lg px-4 py-3 focus:outline-none focus:ring-2 focus:ring-blue-500"
-            />
-          </div>
+          {error && (
+            <div className="mb-5 p-3 bg-red-50 text-red-600 rounded-lg text-sm">
+              {error}
+            </div>
+          )}
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3 rounded-lg font-semibold transition disabled:bg-blue-300"
-          >
-            {loading ? "Logging in..." : "Login"}
-          </button>
-        </form>
+          <form onSubmit={handleSubmit}>
+
+            <div className="mb-5">
+              <label className="block text-slate-700 font-medium mb-2">
+                Email Address
+              </label>
+
+              <input
+                type="email"
+                name="email"
+                required
+                value={formData.email}
+                onChange={handleChange}
+                placeholder="Enter your email"
+                className="w-full border border-slate-300 rounded-xl px-4 py-3 outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+              />
+            </div>
+
+            <div className="mb-6">
+              <label className="block text-slate-700 font-medium mb-2">
+                Password
+              </label>
+
+              <div className="relative">
+                <input
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  required
+                  value={formData.password}
+                  onChange={handleChange}
+                  placeholder="Enter your password"
+                  className="w-full border border-slate-300 rounded-xl px-4 py-3 pr-20 outline-none focus:ring-2 focus:ring-blue-500"
+                />
+
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-3 text-sm text-blue-600 font-medium"
+                >
+                  {showPassword ? "Hide" : "Show"}
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full bg-blue-600 hover:bg-blue-700 text-white py-3.5 rounded-xl font-semibold transition disabled:opacity-60"
+            >
+              {loading ? "Signing in..." : "Sign In"}
+            </button>
+
+          </form>
+
+          <p className="text-center text-slate-400 text-sm mt-8">
+            © 2026 Elenga Multimedia School
+          </p>
+
+        </div>
       </div>
     </div>
   );
