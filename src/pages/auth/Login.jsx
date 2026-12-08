@@ -1,10 +1,11 @@
-
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import api from "../../api/axios";
+import { Navigate, useNavigate } from "react-router-dom";
+import { useAuth } from "../../context/AuthContext";
+import { dashboards } from "../../config/roles";
 
 function Login() {
   const navigate = useNavigate();
+  const { user, loading: authLoading, login } = useAuth();
 
   const [formData, setFormData] = useState({
     email: "",
@@ -14,6 +15,11 @@ function Login() {
   const [loading, setLoading] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
+
+  // আগে থেকেই login করা থাকলে সরাসরি নিজের dashboard-এ
+  if (!authLoading && user && dashboards[user.role]) {
+    return <Navigate to={dashboards[user.role]} replace />;
+  }
 
   const handleChange = (e) => {
     setFormData({
@@ -28,24 +34,25 @@ function Login() {
     setError("");
 
     try {
-      const response = await api.post("/login", formData);
+      // AuthContext-এর login: token সেভ + user state আপডেট
+      const loggedInUser = await login(formData.email, formData.password);
 
-      const { token, user } = response.data;
+      // Role অনুযায়ী dashboard খুঁজে বের করা
+      const target = dashboards[loggedInUser.role];
 
-      if (!token) {
-        throw new Error("Authentication token not found.");
+      if (!target) {
+        setError(
+          `আপনার account-এর role "${loggedInUser.role}" সঠিক নয়। Admin-এর সাথে যোগাযোগ করুন।`
+        );
+        return;
       }
 
-      localStorage.setItem("token", token);
-      localStorage.setItem("user", JSON.stringify(user));
-
-      navigate("/dashboard");
-
+      navigate(target, { replace: true });
     } catch (error) {
       setError(
         error.response?.data?.message ||
-        error.message ||
-        "Login failed. Please try again."
+          error.message ||
+          "Login failed. Please try again."
       );
     } finally {
       setLoading(false);
@@ -54,12 +61,9 @@ function Login() {
 
   return (
     <div className="min-h-screen bg-slate-100 flex items-center justify-center p-4">
-
       <div className="w-full max-w-5xl bg-white rounded-3xl shadow-2xl overflow-hidden grid md:grid-cols-2">
-
         {/* Left Side */}
         <div className="hidden md:flex bg-blue-700 text-white flex-col justify-center p-12">
-
           <div className="text-5xl mb-6">🎓</div>
 
           <h1 className="text-4xl font-bold leading-tight">
@@ -76,22 +80,16 @@ function Login() {
               Education • Excellence • Future
             </p>
           </div>
-
         </div>
 
         {/* Right Side */}
         <div className="p-8 md:p-12">
-
           <div className="mb-8">
             <div className="md:hidden text-4xl mb-4">🎓</div>
 
-            <h2 className="text-3xl font-bold text-slate-800">
-              Welcome Back!
-            </h2>
+            <h2 className="text-3xl font-bold text-slate-800">Welcome Back!</h2>
 
-            <p className="text-slate-500 mt-2">
-              Please login to your account.
-            </p>
+            <p className="text-slate-500 mt-2">Please login to your account.</p>
           </div>
 
           {error && (
@@ -101,7 +99,6 @@ function Login() {
           )}
 
           <form onSubmit={handleSubmit}>
-
             <div className="mb-5">
               <label className="block text-slate-700 font-medium mb-2">
                 Email Address
@@ -151,13 +148,11 @@ function Login() {
             >
               {loading ? "Signing in..." : "Sign In"}
             </button>
-
           </form>
 
           <p className="text-center text-slate-400 text-sm mt-8">
             © 2026 Elenga Multimedia School
           </p>
-
         </div>
       </div>
     </div>
