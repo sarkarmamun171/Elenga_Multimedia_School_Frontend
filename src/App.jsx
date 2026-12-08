@@ -1,6 +1,7 @@
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
+import DashboardLayout from "./layouts/DashboardLayout";
 
 import Login from "./pages/auth/Login";
 import SuperAdminDashboard from "./pages/super-admin/Dashboard";
@@ -15,21 +16,32 @@ export default function App() {
         <Routes>
           <Route path="/login" element={<Login />} />
 
+          {/* Super Admin */}
           <Route element={<ProtectedRoute allowed={["super_admin"]} />}>
-            <Route path="/super-admin/dashboard" element={<SuperAdminDashboard />} />
+            <Route element={<DashboardLayout role="super_admin" />}>
+              <Route path="/super-admin/dashboard" element={<SuperAdminDashboard />} />
+            </Route>
           </Route>
 
-          {/* Laravel-এর মতোই এখানে Super Admin-ও ঢুকতে পারবে */}
+          {/* Admin (Super Admin-ও ঢুকতে পারবে) */}
           <Route element={<ProtectedRoute allowed={["admin", "super_admin"]} />}>
-            <Route path="/admin/dashboard" element={<AdminDashboard />} />
+            <Route element={<DashboardLayout role="admin" />}>
+              <Route path="/admin/dashboard" element={<AdminDashboard />} />
+            </Route>
           </Route>
 
+          {/* Staff */}
           <Route element={<ProtectedRoute allowed={["staff"]} />}>
-            <Route path="/staff/dashboard" element={<StaffDashboard />} />
+            <Route element={<DashboardLayout role="staff" />}>
+              <Route path="/staff/dashboard" element={<StaffDashboard />} />
+            </Route>
           </Route>
 
+          {/* Student */}
           <Route element={<ProtectedRoute allowed={["student"]} />}>
-            <Route path="/student/dashboard" element={<StudentDashboard />} />
+            <Route element={<DashboardLayout role="student" />}>
+              <Route path="/student/dashboard" element={<StudentDashboard />} />
+            </Route>
           </Route>
 
           <Route path="*" element={<Navigate to="/login" replace />} />
