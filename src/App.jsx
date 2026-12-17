@@ -8,6 +8,7 @@ import SuperAdminDashboard from "./pages/super-admin/Dashboard";
 import AdminDashboard from "./pages/admin/Dashboard";
 import StaffDashboard from "./pages/staff/Dashboard";
 import StudentDashboard from "./pages/student/Dashboard";
+import Users from "./pages/super-admin/Users";
 
 export default function App() {
   return (
@@ -20,6 +21,7 @@ export default function App() {
           <Route element={<ProtectedRoute allowed={["super_admin"]} />}>
             <Route element={<DashboardLayout role="super_admin" />}>
               <Route path="/super-admin/dashboard" element={<SuperAdminDashboard />} />
+               <Route path="/super-admin/users" element={<Users />} />   {/* নতুন */}
             </Route>
           </Route>
 
