@@ -48,15 +48,16 @@ export const roleThemes = {
 export const menus = {
   super_admin: [
     { title: "Main", items: [{ label: "Dashboard", icon: "🏠", to: "/super-admin/dashboard" }] },
+
     {
-      title: "User Management",
-      items: [
-        { label: "All Users", icon: "👥" },
-        { label: "Admins", icon: "🛡️" },
-        { label: "Staff", icon: "🧑‍💼" },
-        { label: "Students", icon: "🎓" },
-      ],
-    },
+  title: "User Management",
+  items: [
+    { label: "All Users", icon: "👥", to: "/super-admin/users" },
+    { label: "Admins", icon: "🛡️" },
+    { label: "Staff", icon: "🧑‍💼" },
+    { label: "Students", icon: "🎓" },
+  ],
+},
     { title: "Access Control", items: [{ label: "Roles & Permissions", icon: "🔐" }] },
     {
       title: "System",
