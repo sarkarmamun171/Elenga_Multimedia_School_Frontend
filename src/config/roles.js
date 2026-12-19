@@ -58,6 +58,7 @@ super_admin: [
     ],
   },
   { title: "Access Control", items: [{ label: "Roles & Permissions", icon: "🔐" }] },
+  { title: "Academics", items: [{ label: "Classes & Subjects", icon: "📚", to: "/admin/classes" }] },
   {
     title: "System",
     items: [
@@ -77,6 +78,7 @@ super_admin: [
         { label: "Teachers", icon: "👩‍🏫" },
         { label: "Classes & Subjects", icon: "📚" },
         { label: "Class Routine", icon: "⏰" },
+        { label: "Classes & Subjects", icon: "📚", to: "/admin/classes" },
       ],
     },
     {

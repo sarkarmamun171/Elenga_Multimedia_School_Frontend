@@ -11,6 +11,7 @@ import StudentDashboard from "./pages/student/Dashboard";
 import Users from "./pages/super-admin/Users";
 import Settings from "./pages/super-admin/Settings";
 import Sessions from "./pages/super-admin/Sessions";
+import Classes from "./pages/admin/Classes";
 
 export default function App() {
   return (
@@ -33,6 +34,7 @@ export default function App() {
           <Route element={<ProtectedRoute allowed={["admin", "super_admin"]} />}>
             <Route element={<DashboardLayout role="admin" />}>
               <Route path="/admin/dashboard" element={<AdminDashboard />} />
+              <Route path="/admin/classes" element={<Classes />} />
             </Route>
           </Route>
 
