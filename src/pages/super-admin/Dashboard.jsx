@@ -13,9 +13,8 @@ const quickActions = [
 export default function SuperAdminDashboard() {
   const { user } = useAuth();
   const [data, setData] = useState(null);
-  const [backend, setBackend] = useState("checking"); // checking | ok | error
+  const [backend, setBackend] = useState("checking");
 
-  // সব hooks আগে, কোনো early return এর আগে
   useEffect(() => {
     api
       .get("/super-admin/dashboard")
@@ -26,7 +25,6 @@ export default function SuperAdminDashboard() {
       .catch(() => setBackend("error"));
   }, []);
 
-  // এখন early return নিরাপদ
   if (backend === "error") {
     return (
       <div className="p-6 rounded-2xl bg-red-50 text-red-600">
@@ -53,11 +51,15 @@ export default function SuperAdminDashboard() {
   ];
 
   const recentActivity = data.activity;
-  const total = data.stats.total || 1; // 0 দিয়ে ভাগ এড়াতে
+  const total = data.stats.total || 1;
 
   const systemStatus = [
     { label: "Backend API", value: "সংযুক্ত", dot: "bg-green-500" },
-    { label: "Academic Session", value: "2026", dot: "bg-green-500" },
+    {
+      label: "Academic Session",
+      value: data.session ?? "সেট করা নেই",
+      dot: data.session ? "bg-green-500" : "bg-yellow-400",
+    },
     { label: "Database", value: "সক্রিয়", dot: "bg-green-500" },
     { label: "শেষ Backup", value: "এখনো নেওয়া হয়নি", dot: "bg-yellow-400" },
   ];

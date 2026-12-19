@@ -48,6 +48,8 @@ export const roleThemes = {
 export const menus = {
   super_admin: [
     { title: "Main", items: [{ label: "Dashboard", icon: "🏠", to: "/super-admin/dashboard" }] },
+    { label: "School Settings", icon: "⚙️", to: "/super-admin/settings" },
+  { label: "Academic Session", icon: "📅", to: "/super-admin/sessions" },
 
     {
   title: "User Management",
