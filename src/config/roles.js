@@ -46,31 +46,28 @@ export const roleThemes = {
 
 // Sidebar menu। যেখানে "to" নেই, সেই page এখনো বানানো হয়নি ("শীঘ্রই" দেখাবে)
 export const menus = {
-  super_admin: [
-    { title: "Main", items: [{ label: "Dashboard", icon: "🏠", to: "/super-admin/dashboard" }] },
-    { label: "School Settings", icon: "⚙️", to: "/super-admin/settings" },
-  { label: "Academic Session", icon: "📅", to: "/super-admin/sessions" },
-
-    {
-  title: "User Management",
-  items: [
-    { label: "All Users", icon: "👥", to: "/super-admin/users" },
-    { label: "Admins", icon: "🛡️" },
-    { label: "Staff", icon: "🧑‍💼" },
-    { label: "Students", icon: "🎓" },
-  ],
-},
-    { title: "Access Control", items: [{ label: "Roles & Permissions", icon: "🔐" }] },
-    {
-      title: "System",
-      items: [
-        { label: "School Settings", icon: "⚙️" },
-        { label: "Academic Session", icon: "📅" },
-        { label: "System Reports", icon: "📊" },
-        { label: "Activity Log", icon: "🕒" },
-      ],
-    },
-  ],
+super_admin: [
+  { title: "Main", items: [{ label: "Dashboard", icon: "🏠", to: "/super-admin/dashboard" }] },
+  {
+    title: "User Management",
+    items: [
+      { label: "All Users", icon: "👥", to: "/super-admin/users" },
+      { label: "Admins", icon: "🛡️" },
+      { label: "Staff", icon: "🧑‍💼" },
+      { label: "Students", icon: "🎓" },
+    ],
+  },
+  { title: "Access Control", items: [{ label: "Roles & Permissions", icon: "🔐" }] },
+  {
+    title: "System",
+    items: [
+      { label: "School Settings", icon: "⚙️", to: "/super-admin/settings" },
+      { label: "Academic Session", icon: "📅", to: "/super-admin/sessions" },
+      { label: "System Reports", icon: "📊" },
+      { label: "Activity Log", icon: "🕒" },
+    ],
+  },
+],
   admin: [
     { title: "Main", items: [{ label: "Dashboard", icon: "🏠", to: "/admin/dashboard" }] },
     {
