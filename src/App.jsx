@@ -12,6 +12,7 @@ import Users from "./pages/super-admin/Users";
 import Settings from "./pages/super-admin/Settings";
 import Sessions from "./pages/super-admin/Sessions";
 import Classes from "./pages/admin/Classes";
+import Students from "./pages/admin/Students";
 
 export default function App() {
   return (
@@ -35,6 +36,7 @@ export default function App() {
             <Route element={<DashboardLayout role="admin" />}>
               <Route path="/admin/dashboard" element={<AdminDashboard />} />
               <Route path="/admin/classes" element={<Classes />} />
+              <Route path="/admin/students" element={<Students />} />
             </Route>
           </Route>
 

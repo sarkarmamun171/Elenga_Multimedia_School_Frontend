@@ -4,8 +4,6 @@ import { useAuth } from "../../context/AuthContext";
 import StatCard from "../../components/StatCard";
 
 // ===== নমুনা data (পরে API থেকে আসবে) =====
-const studentInfo = { className: "Class 8", section: "A", roll: 12 };
-
 const stats = [
   { icon: "🗓️", label: "উপস্থিতি", value: "94%", note: "এই মাসে ২২ দিনের মধ্যে ২০ দিন", color: "bg-green-50" },
   { icon: "🏆", label: "শেষ ফলাফল", value: "GPA 4.67", note: "প্রথম সাময়িক পরীক্ষা", color: "bg-orange-50" },
@@ -56,12 +54,16 @@ const gradeStyle = {
 export default function StudentDashboard() {
   const { user } = useAuth();
   const [backend, setBackend] = useState("checking");
+  const [profile, setProfile] = useState(null); // ← function-এর ভেতরে
 
-  // Laravel role middleware পরীক্ষা
+  // Laravel থেকে নিজের Class/Section/Roll আনা
   useEffect(() => {
     api
       .get("/student/dashboard")
-      .then(() => setBackend("ok"))
+      .then((res) => {
+        setProfile(res.data.profile);
+        setBackend("ok");
+      })
       .catch(() => setBackend("error"));
   }, []);
 
@@ -78,15 +80,23 @@ export default function StudentDashboard() {
               আসসালামু আলাইকুম, {user?.name} 👋
             </h2>
             <div className="mt-3 flex flex-wrap gap-2">
-              <span className="text-xs font-medium bg-white/20 px-3 py-1 rounded-full">
-                📘 {studentInfo.className}
-              </span>
-              <span className="text-xs font-medium bg-white/20 px-3 py-1 rounded-full">
-                Section {studentInfo.section}
-              </span>
-              <span className="text-xs font-medium bg-white/20 px-3 py-1 rounded-full">
-                Roll {studentInfo.roll}
-              </span>
+              {profile ? (
+                <>
+                  <span className="text-xs font-medium bg-white/20 px-3 py-1 rounded-full">
+                    📘 {profile.class}
+                  </span>
+                  <span className="text-xs font-medium bg-white/20 px-3 py-1 rounded-full">
+                    Section {profile.section}
+                  </span>
+                  <span className="text-xs font-medium bg-white/20 px-3 py-1 rounded-full">
+                    Roll {profile.roll}
+                  </span>
+                </>
+              ) : (
+                <span className="text-xs font-medium bg-white/20 px-3 py-1 rounded-full">
+                  Class এখনো নির্ধারিত নয়
+                </span>
+              )}
             </div>
           </div>
           <span
@@ -115,7 +125,9 @@ export default function StudentDashboard() {
         <div className="xl:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
           <div className="flex items-center justify-between mb-4">
             <h3 className="font-bold text-slate-800">আজকের Class Routine</h3>
-            <span className="text-xs text-slate-400">{studentInfo.className} – {studentInfo.section}</span>
+            <span className="text-xs text-slate-400">
+              {profile ? `${profile.class} – ${profile.section}` : ""}
+            </span>
           </div>
           <div className="space-y-2">
             {routine.map((r) => {
