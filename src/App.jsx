@@ -14,6 +14,9 @@ import Sessions from "./pages/super-admin/Sessions";
 import Classes from "./pages/admin/Classes";
 import Students from "./pages/admin/Students";
 import Staff from "./pages/admin/Staff";
+import AdminAttendance from "./pages/admin/Attendance";
+import StaffAttendance from "./pages/staff/Attendance";
+import StudentAttendance from "./pages/student/Attendance";
 
 export default function App() {
   return (
@@ -39,6 +42,7 @@ export default function App() {
               <Route path="/admin/classes" element={<Classes />} />
               <Route path="/admin/students" element={<Students />} />
               <Route path="/admin/staff" element={<Staff />} />
+              <Route path="/admin/attendance" element={<AdminAttendance />} />
             </Route>
           </Route>
 
@@ -46,6 +50,7 @@ export default function App() {
           <Route element={<ProtectedRoute allowed={["staff"]} />}>
             <Route element={<DashboardLayout role="staff" />}>
               <Route path="/staff/dashboard" element={<StaffDashboard />} />
+              <Route path="/staff/attendance" element={<StaffAttendance />} />
             </Route>
           </Route>
 
@@ -53,6 +58,7 @@ export default function App() {
           <Route element={<ProtectedRoute allowed={["student"]} />}>
             <Route element={<DashboardLayout role="student" />}>
               <Route path="/student/dashboard" element={<StudentDashboard />} />
+              <Route path="/student/attendance" element={<StudentAttendance />} />
             </Route>
           </Route>
 

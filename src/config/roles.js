@@ -84,7 +84,7 @@ super_admin: [
     {
       title: "Operations",
       items: [
-        { label: "Attendance", icon: "🗓️" },
+        { label: "Attendance", icon: "🗓️", to: "/admin/attendance" },
         { label: "Exams & Results", icon: "🏆" },
         { label: "Fees", icon: "💳" },
         { label: "Notice Board", icon: "📢" },
@@ -98,7 +98,7 @@ super_admin: [
       items: [
         { label: "My Tasks", icon: "📝" },
         { label: "Student Info", icon: "🎓" },
-        { label: "Attendance Entry", icon: "🗓️" },
+        { label: "Attendance Entry", icon: "🗓️", to: "/staff/attendance" },
         { label: "Fee Collection", icon: "💳" },
       ],
     },
@@ -110,7 +110,7 @@ super_admin: [
       title: "Academic",
       items: [
         { label: "Class Routine", icon: "⏰" },
-        { label: "Attendance", icon: "🗓️" },
+        { label: "Attendance", icon: "🗓️", to: "/student/attendance" },
         { label: "Results", icon: "🏆" },
         { label: "Fees", icon: "💳" },
         { label: "Notices", icon: "📢" },
