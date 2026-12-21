@@ -43,12 +43,12 @@ export default function StaffDashboard() {
   const { user } = useAuth();
   const [backend, setBackend] = useState("checking");
   const [tasks, setTasks] = useState(initialTasks);
+  const [profile, setProfile] = useState(null);
 
   // Laravel role middleware পরীক্ষা
   useEffect(() => {
-    api
-      .get("/staff/dashboard")
-      .then(() => setBackend("ok"))
+    api.get("/staff/dashboard")
+      .then((res) => { setProfile(res.data.profile); setBackend("ok"); })
       .catch(() => setBackend("error"));
   }, []);
 
@@ -76,7 +76,9 @@ export default function StaffDashboard() {
         <div className="absolute right-24 -bottom-16 w-40 h-40 rounded-full bg-white/10" />
         <div className="relative flex flex-col md:flex-row md:items-center md:justify-between gap-4">
           <div>
-            <p className="text-teal-100 text-sm">Staff Panel</p>
+          <p className="text-teal-100 text-sm">
+            {profile ? `${profile.designation} · ${profile.type === "teacher" ? "শিক্ষক" : "অফিস কর্মী"}` : "Staff Panel"}
+          </p>
             <h2 className="mt-1 text-2xl md:text-3xl font-bold">
               আসসালামু আলাইকুম, {user?.name} 👋
             </h2>

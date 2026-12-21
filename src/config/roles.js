@@ -75,7 +75,7 @@ super_admin: [
       title: "Academic",
       items: [
         { label: "Students", icon: "🎓", to: "/admin/students" },
-        { label: "Teachers", icon: "👩‍🏫" },
+        { label: "Teachers & Staff", icon: "👩‍🏫", to: "/admin/staff" },
         { label: "Classes & Subjects", icon: "📚", to: "/admin/classes" },
         { label: "Class Routine", icon: "⏰" },
     
