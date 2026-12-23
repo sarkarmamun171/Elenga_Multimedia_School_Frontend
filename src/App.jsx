@@ -17,6 +17,9 @@ import Staff from "./pages/admin/Staff";
 import AdminAttendance from "./pages/admin/Attendance";
 import StaffAttendance from "./pages/staff/Attendance";
 import StudentAttendance from "./pages/student/Attendance";
+import Exams from "./pages/admin/Exams";
+import StaffMarks from "./pages/staff/Marks";
+import StudentResults from "./pages/student/Results";
 
 export default function App() {
   return (
@@ -43,6 +46,7 @@ export default function App() {
               <Route path="/admin/students" element={<Students />} />
               <Route path="/admin/staff" element={<Staff />} />
               <Route path="/admin/attendance" element={<AdminAttendance />} />
+              <Route path="/admin/exams" element={<Exams />} />
             </Route>
           </Route>
 
@@ -51,6 +55,7 @@ export default function App() {
             <Route element={<DashboardLayout role="staff" />}>
               <Route path="/staff/dashboard" element={<StaffDashboard />} />
               <Route path="/staff/attendance" element={<StaffAttendance />} />
+              <Route path="/staff/marks" element={<StaffMarks />} />
             </Route>
           </Route>
 
@@ -59,6 +64,7 @@ export default function App() {
             <Route element={<DashboardLayout role="student" />}>
               <Route path="/student/dashboard" element={<StudentDashboard />} />
               <Route path="/student/attendance" element={<StudentAttendance />} />
+              <Route path="/student/results" element={<StudentResults />} />
             </Route>
           </Route>
 

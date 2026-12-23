@@ -27,6 +27,7 @@ const sampleStats = [
     note: "শেষ তারিখ ১০ ডিসেম্বর",
     color: "bg-red-50",
   },
+  
 ];
 
 // ===== Class Routine =====
@@ -84,6 +85,13 @@ export default function StudentDashboard() {
   const [backend, setBackend] = useState("checking");
   const [profile, setProfile] = useState(null);
   const [att, setAtt] = useState(null);
+  const [res, setRes] = useState(null);
+
+    useEffect(() => {
+      api.get("/student/results").then((r) => setRes(r.data.results)).catch(() => {});
+    }, []);
+
+    const latest = res?.[0]; // সবচেয়ে সাম্প্রতিক প্রকাশিত পরীক্ষা
 
   // ===== Dynamic Stats =====
   const stats = [
@@ -101,6 +109,7 @@ export default function StudentDashboard() {
     },
     ...sampleStats,
   ];
+
 
   // ===== Laravel থেকে Student Profile আনা =====
   useEffect(() => {
