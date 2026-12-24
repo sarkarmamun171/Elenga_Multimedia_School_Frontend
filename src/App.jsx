@@ -2,8 +2,8 @@ import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./layouts/DashboardLayout";
-
 import Login from "./pages/auth/Login";
+
 import SuperAdminDashboard from "./pages/super-admin/Dashboard";
 import AdminDashboard from "./pages/admin/Dashboard";
 import StaffDashboard from "./pages/staff/Dashboard";
@@ -20,6 +20,9 @@ import StudentAttendance from "./pages/student/Attendance";
 import Exams from "./pages/admin/Exams";
 import StaffMarks from "./pages/staff/Marks";
 import StudentResults from "./pages/student/Results";
+import AdminFees from "./pages/admin/Fees";
+import StaffFees from "./pages/staff/Fees";
+import StudentFees from "./pages/student/Fees";
 
 export default function App() {
   return (
@@ -47,6 +50,7 @@ export default function App() {
               <Route path="/admin/staff" element={<Staff />} />
               <Route path="/admin/attendance" element={<AdminAttendance />} />
               <Route path="/admin/exams" element={<Exams />} />
+              <Route path="/admin/fees" element={<AdminFees />} />
             </Route>
           </Route>
 
@@ -56,6 +60,7 @@ export default function App() {
               <Route path="/staff/dashboard" element={<StaffDashboard />} />
               <Route path="/staff/attendance" element={<StaffAttendance />} />
               <Route path="/staff/marks" element={<StaffMarks />} />
+              <Route path="/staff/fees" element={<StaffFees />} />
             </Route>
           </Route>
 
@@ -65,6 +70,7 @@ export default function App() {
               <Route path="/student/dashboard" element={<StudentDashboard />} />
               <Route path="/student/attendance" element={<StudentAttendance />} />
               <Route path="/student/results" element={<StudentResults />} />
+              <Route path="/student/fees" element={<StudentFees />} />
             </Route>
           </Route>
 
