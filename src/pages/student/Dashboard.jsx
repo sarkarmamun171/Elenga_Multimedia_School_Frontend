@@ -3,6 +3,7 @@ import api from "../../api/axios";
 import { useAuth } from "../../context/AuthContext";
 import StatCard from "../../components/StatCard";
 import { taka } from "../../utils/format";
+import RecentNotices from "../../components/RecentNotices";
 
 // ===== এখনো নমুনা (মডিউল ১১-১২-এ আসল হবে) =====
 const routine = [
@@ -15,11 +16,8 @@ const routine = [
 ];
 const currentPeriod = "৩য়";
 
-const notices = [
-  { title: "অর্ধবার্ষিক পরীক্ষা শীঘ্রই শুরু", date: "নমুনা" },
-  { title: "বার্ষিক ক্রীড়া প্রতিযোগিতায় নাম জমা দিন", date: "নমুনা" },
-  { title: "বিজয় দিবস উপলক্ষে স্কুল বন্ধ থাকবে", date: "নমুনা" },
-];
+{/* এখন */}
+<RecentNotices base="student" />
 // ==============================================
 
 const gradeStyle = {

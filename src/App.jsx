@@ -23,6 +23,9 @@ import StudentResults from "./pages/student/Results";
 import AdminFees from "./pages/admin/Fees";
 import StaffFees from "./pages/staff/Fees";
 import StudentFees from "./pages/student/Fees";
+import AdminNotices from "./pages/admin/Notices";
+import StaffNotices from "./pages/staff/Notices";
+import StudentNotices from "./pages/student/Notices";
 
 export default function App() {
   return (
@@ -51,6 +54,7 @@ export default function App() {
               <Route path="/admin/attendance" element={<AdminAttendance />} />
               <Route path="/admin/exams" element={<Exams />} />
               <Route path="/admin/fees" element={<AdminFees />} />
+              <Route path="/admin/notices" element={<AdminNotices />} />
             </Route>
           </Route>
 
@@ -61,6 +65,7 @@ export default function App() {
               <Route path="/staff/attendance" element={<StaffAttendance />} />
               <Route path="/staff/marks" element={<StaffMarks />} />
               <Route path="/staff/fees" element={<StaffFees />} />
+              <Route path="/staff/notices" element={<StaffNotices />} />
             </Route>
           </Route>
 
@@ -71,6 +76,7 @@ export default function App() {
               <Route path="/student/attendance" element={<StudentAttendance />} />
               <Route path="/student/results" element={<StudentResults />} />
               <Route path="/student/fees" element={<StudentFees />} />
+              <Route path="/student/notices" element={<StudentNotices />} />
             </Route>
           </Route>
 
