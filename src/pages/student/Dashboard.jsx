@@ -5,6 +5,7 @@ import StatCard from "../../components/StatCard";
 import { taka } from "../../utils/format";
 import RecentNotices from "../../components/RecentNotices";
 
+
 // ===== এখনো নমুনা (মডিউল ১১-১২-এ আসল হবে) =====
 const routine = [
   { period: "১ম", time: "০৯:০০ – ০৯:৪৫", subject: "বাংলা", teacher: "রহিমা খাতুন" },
@@ -92,6 +93,9 @@ export default function StudentDashboard() {
                   <span className="text-xs font-medium bg-white/20 px-3 py-1 rounded-full">📘 {profile.class}</span>
                   <span className="text-xs font-medium bg-white/20 px-3 py-1 rounded-full">Section {profile.section}</span>
                   <span className="text-xs font-medium bg-white/20 px-3 py-1 rounded-full">Roll {profile.roll}</span>
+                  {profile.student_code && (
+                  <span className="text-xs font-medium bg-white/20 px-3 py-1 rounded-full">🆔 {profile.student_code}</span>
+                  )}
                 </>
               ) : (
                 <span className="text-xs font-medium bg-white/20 px-3 py-1 rounded-full">Class এখনো নির্ধারিত নয়</span>
@@ -159,16 +163,7 @@ export default function StudentDashboard() {
             )}
           </div>
 
-          <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-            <h3 className="font-bold text-slate-800 mb-4">📢 Notice <span className="text-xs font-normal text-slate-400">(নমুনা)</span></h3>
-            <ul className="space-y-3">
-              {notices.map((n) => (
-                <li key={n.title} className="p-3 rounded-xl bg-slate-50 border border-slate-100">
-                  <p className="text-sm font-medium text-slate-700">{n.title}</p>
-                </li>
-              ))}
-            </ul>
-          </div>
+         <RecentNotices base="student" />
         </div>
       </section>
 

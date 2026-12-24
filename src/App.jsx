@@ -3,6 +3,7 @@ import { AuthProvider } from "./context/AuthContext";
 import ProtectedRoute from "./components/ProtectedRoute";
 import DashboardLayout from "./layouts/DashboardLayout";
 import Login from "./pages/auth/Login";
+import ChangePassword from "./pages/auth/ChangePassword";
 
 import SuperAdminDashboard from "./pages/super-admin/Dashboard";
 import AdminDashboard from "./pages/admin/Dashboard";
@@ -32,7 +33,9 @@ export default function App() {
     <AuthProvider>
       <BrowserRouter>
         <Routes>
+          {/*<Route path="/login" element={<Login />} />*/}
           <Route path="/login" element={<Login />} />
+          <Route path="/change-password" element={<ChangePassword />} />
 
           {/* Super Admin */}
           <Route element={<ProtectedRoute allowed={["super_admin"]} />}>

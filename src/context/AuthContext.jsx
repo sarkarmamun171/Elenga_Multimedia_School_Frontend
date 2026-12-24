@@ -1,44 +1,31 @@
 import { createContext, useContext, useEffect, useState } from "react";
 import api from "../api/axios";
 
+const TOKEN_KEY = "token"; // axios.js-এ যে নামে আছে সেটাই
+
 const AuthContext = createContext(null);
 
 export function AuthProvider({ children }) {
-  const [user, setUser] = useState(() => {
-    try {
-      const saved = localStorage.getItem("user");
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
+  const [user, setUser] = useState(null);
   const [loading, setLoading] = useState(true);
 
-  // Page reload হলে backend থেকে user আর role আবার যাচাই করা
+  // পাতা reload হলে token দিয়ে আবার যাচাই
   useEffect(() => {
-    const token = localStorage.getItem("token");
+    const token = localStorage.getItem(TOKEN_KEY);
     if (!token) {
       setLoading(false);
       return;
     }
-    api
-      .get("/user")
-      .then((res) => {
-        setUser(res.data.user);
-        localStorage.setItem("user", JSON.stringify(res.data.user));
-      })
-      .catch(() => {
-        localStorage.removeItem("token");
-        localStorage.removeItem("user");
-        setUser(null);
-      })
+    api.get("/user")
+      .then((res) => setUser(res.data.user))
+      .catch(() => localStorage.removeItem(TOKEN_KEY))
       .finally(() => setLoading(false));
   }, []);
 
-  const login = async (email, password) => {
-    const res = await api.post("/login", { email, password });
-    localStorage.setItem("token", res.data.token);
-    localStorage.setItem("user", JSON.stringify(res.data.user));
+  // payload = { login, password, portal }
+  const login = async (payload) => {
+    const res = await api.post("/login", payload);
+    localStorage.setItem(TOKEN_KEY, res.data.token);
     setUser(res.data.user);
     return res.data.user;
   };
@@ -47,15 +34,21 @@ export function AuthProvider({ children }) {
     try {
       await api.post("/logout");
     } catch {
-      // token আগেই নষ্ট হলেও local data মুছে ফেলব
+      // token আগেই অচল হলেও লগআউট হবে
     }
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
+    localStorage.removeItem(TOKEN_KEY);
     setUser(null);
   };
 
+  // পাসওয়ার্ড বদলের পর ব্যবহারকারীর তথ্য হালনাগাদ
+  const refreshUser = async () => {
+    const res = await api.get("/user");
+    setUser(res.data.user);
+    return res.data.user;
+  };
+
   return (
-    <AuthContext.Provider value={{ user, loading, login, logout }}>
+    <AuthContext.Provider value={{ user, loading, login, logout, refreshUser }}>
       {children}
     </AuthContext.Provider>
   );
