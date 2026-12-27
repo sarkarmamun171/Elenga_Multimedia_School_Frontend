@@ -12,6 +12,7 @@ export default function NoticeFormModal({ notice, classes, onClose, onSaved }) {
     audience: notice?.audience || "all",
     school_class_id: notice?.school_class_id || "",
     is_pinned: notice?.is_pinned || false,
+    show_on_website: notice?.show_on_website || false,
     expires_on: notice?.expires_on || "",
   });
   const [errors, setErrors] = useState({});
@@ -33,6 +34,7 @@ export default function NoticeFormModal({ notice, classes, onClose, onSaved }) {
       ...form,
       school_class_id: form.audience === "class" ? form.school_class_id : null,
       expires_on: form.expires_on || null,
+      show_on_website: form.audience === "all" && form.show_on_website,
     };
 
     try {
@@ -108,6 +110,16 @@ export default function NoticeFormModal({ notice, classes, onClose, onSaved }) {
             <input type="checkbox" name="is_pinned" checked={form.is_pinned} onChange={change} className="w-4 h-4" />
             📌 উপরে পিন করে রাখুন
           </label>
+          {form.audience === "all" && (
+          <label className="flex items-start gap-2 text-sm text-slate-700 cursor-pointer">
+            <input type="checkbox" name="show_on_website" checked={form.show_on_website}
+              onChange={change} className="w-4 h-4 mt-0.5" />
+            <span>
+              🌐 ওয়েবসাইটেও দেখাও
+              <span className="block text-xs text-slate-400">লগইন ছাড়া সবাই দেখতে পাবে। শুধু "সবাই"-এর নোটিশে এটা সম্ভব।</span>
+                </span>
+              </label>
+            )}
         </div>
 
         <div className="flex justify-end gap-3 mt-6">

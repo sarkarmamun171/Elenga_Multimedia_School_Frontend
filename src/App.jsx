@@ -27,6 +27,12 @@ import StudentFees from "./pages/student/Fees";
 import AdminNotices from "./pages/admin/Notices";
 import StaffNotices from "./pages/staff/Notices";
 import StudentNotices from "./pages/student/Notices";
+import PublicLayout from "./layouts/PublicLayout";
+import Home from "./pages/public/Home";
+import About from "./pages/public/About";
+import Teachers from "./pages/public/Teachers";
+import PublicNotices from "./pages/public/PublicNotices";
+import Contact from "./pages/public/Contact";
 
 export default function App() {
   return (
@@ -34,6 +40,15 @@ export default function App() {
       <BrowserRouter>
         <Routes>
           {/*<Route path="/login" element={<Login />} />*/}
+       {/* Public Website */}
+          <Route element={<PublicLayout />}>
+            <Route path="/" element={<Home />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/teachers" element={<Teachers />} />
+            <Route path="/notices" element={<PublicNotices />} />
+            <Route path="/contact" element={<Contact />} />
+          </Route>
+
           <Route path="/login" element={<Login />} />
           <Route path="/change-password" element={<ChangePassword />} />
 

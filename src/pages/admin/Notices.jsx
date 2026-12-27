@@ -127,6 +127,9 @@ export default function Notices() {
                     <span className={`text-xs font-semibold px-2.5 py-1 rounded-full ${audienceStyle[n.audience]}`}>
                       {audienceLabel[n.audience]}{n.class ? `: ${n.class}` : ""}
                     </span>
+                      {n.show_on_website && (
+                        <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700">🌐 ওয়েবসাইটে</span>
+                      )}
                     {n.expired && <span className="text-xs font-semibold px-2.5 py-1 rounded-full bg-slate-200 text-slate-600">মেয়াদ পার</span>}
                   </div>
                   <p className="mt-2 text-sm text-slate-600 whitespace-pre-line line-clamp-3">{n.body}</p>

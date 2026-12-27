@@ -6,7 +6,7 @@ import { taka } from "../../utils/format";
 import RecentNotices from "../../components/RecentNotices";
 
 
-// ===== এখনো নমুনা (মডিউল ১১-১২-এ আসল হবে) =====
+//===== এখনো নমুনা (মডিউল ১৬: Class Routine-এ আসল হবে) =====
 const routine = [
   { period: "১ম", time: "০৯:০০ – ০৯:৪৫", subject: "বাংলা", teacher: "রহিমা খাতুন" },
   { period: "২য়", time: "০৯:৪৫ – ১০:৩০", subject: "English", teacher: "Kamrul Hasan" },
@@ -17,8 +17,8 @@ const routine = [
 ];
 const currentPeriod = "৩য়";
 
-{/* এখন */}
-<RecentNotices base="student" />
+  {/* এখন */}
+{/*<RecentNotices base="student" />*/}
 // ==============================================
 
 const gradeStyle = {
