@@ -4,18 +4,12 @@ import { useAuth } from "../../context/AuthContext";
 import StatCard from "../../components/StatCard";
 import { taka } from "../../utils/format";
 import RecentNotices from "../../components/RecentNotices";
+import TodayClasses from '../../components/routine/TodayClasses';
 
 
 //===== এখনো নমুনা (মডিউল ১৬: Class Routine-এ আসল হবে) =====
-const routine = [
-  { period: "১ম", time: "০৯:০০ – ০৯:৪৫", subject: "বাংলা", teacher: "রহিমা খাতুন" },
-  { period: "২য়", time: "০৯:৪৫ – ১০:৩০", subject: "English", teacher: "Kamrul Hasan" },
-  { period: "৩য়", time: "১০:৩০ – ১১:১৫", subject: "গণিত", teacher: "আব্দুল করিম" },
-  { period: "৪র্থ", time: "১১:৩০ – ১২:১৫", subject: "বিজ্ঞান", teacher: "নাসরিন সুলতানা" },
-  { period: "৫ম", time: "১২:১৫ – ০১:০০", subject: "ICT", teacher: "মাহমুদুল হক" },
-  { period: "৬ষ্ঠ", time: "০১:৩০ – ০২:১৫", subject: "ধর্ম", teacher: "হাফেজ সাইফুল" },
-];
-const currentPeriod = "৩য়";
+  <TodayClasses routine={data?.routine} />
+  const currentPeriod = "৩য়";
 
   {/* এখন */}
 {/*<RecentNotices base="student" />*/}
