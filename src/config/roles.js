@@ -88,6 +88,8 @@ super_admin: [
         { label: "Exams & Results", icon: "🏆", to: "/admin/exams" },
         { label: "Fees", icon: "💳", to: "/admin/fees" },
         { label: "Notice Board", icon: "📢", to: "/admin/notices" },
+        { label: "ভর্তির আবেদন", icon: "📝", to: "/admin/admissions" },
+        { label: "SMS Log", icon: "💬", to: "/admin/sms-logs" },
       ],
     },
   ],

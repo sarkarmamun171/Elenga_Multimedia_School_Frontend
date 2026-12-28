@@ -33,6 +33,9 @@ import About from "./pages/public/About";
 import Teachers from "./pages/public/Teachers";
 import PublicNotices from "./pages/public/PublicNotices";
 import Contact from "./pages/public/Contact";
+import Admission from "./pages/public/Admission";
+import AdminAdmissions from "./pages/admin/Admissions";
+import AdminSmsLogs from "./pages/admin/SmsLogs";
 
 export default function App() {
   return (
@@ -47,6 +50,7 @@ export default function App() {
             <Route path="/teachers" element={<Teachers />} />
             <Route path="/notices" element={<PublicNotices />} />
             <Route path="/contact" element={<Contact />} />
+            <Route path="/admission" element={<Admission />} />
           </Route>
 
           <Route path="/login" element={<Login />} />
@@ -73,6 +77,8 @@ export default function App() {
               <Route path="/admin/exams" element={<Exams />} />
               <Route path="/admin/fees" element={<AdminFees />} />
               <Route path="/admin/notices" element={<AdminNotices />} />
+              <Route path="/admin/admissions" element={<AdminAdmissions />} />
+              <Route path="/admin/sms-logs" element={<AdminSmsLogs />} />
             </Route>
           </Route>
 

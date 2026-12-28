@@ -1,0 +1,257 @@
+/* =========================================================
+   Public Website: নকশার মূল উপাদান
+   ধারণা: স্কুলের নোটিশ বোর্ড আর খাতার ছাপানো লাইন।
+   সব রং ও মাপ এখানে এক জায়গায়, বদলাতে হলে শুধু এই ফাইল।
+   ========================================================= */
+
+.public-site {
+  --ink: #16241f;          /* লেখার কালি */
+  --board: #1f3a34;        /* ব্ল্যাকবোর্ডের সবুজ */
+  --paper: #f2f5f1;        /* ঠাণ্ডা সবুজাভ কাগজ */
+  --slip: #fcfdfb;         /* নোটিশের কাগজ */
+  --chalk: #f5e7a3;        /* চকের হলুদ */
+  --red: #c8372d;          /* শিক্ষকের লাল কলম */
+  --muted: #55665f;
+  --line: #d3dcd6;
+
+  font-family: "Hind Siliguri", system-ui, sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+  line-height: 1.7;
+}
+
+.public-site .font-display {
+  font-family: "Noto Serif Bengali", Georgia, serif;
+}
+
+.public-site a:focus-visible,
+.public-site button:focus-visible {
+  outline: 2px solid var(--red);
+  outline-offset: 2px;
+}
+
+/* ---------- Header / Footer ---------- */
+.site-header {
+  background: rgba(242, 245, 241, 0.95);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+
+.site-footer {
+  background: var(--ink);
+  color: #c4d0ca;
+}
+
+.seal {
+  width: 2.5rem;
+  height: 2.5rem;
+  flex: none;
+  border-radius: 9999px;
+  background: var(--board);
+  color: var(--chalk);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 4px var(--red);
+}
+
+/* ---------- বোতাম ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.75rem 1.4rem;
+  font-weight: 600;
+  border-radius: 0.375rem;
+  transition: background 0.15s, color 0.15s;
+  text-align: center;
+}
+.btn-solid { background: var(--red); color: #fff; }
+.btn-solid:hover { background: #a82c24; }
+.btn-dark { background: var(--board); color: var(--slip); }
+.btn-dark:hover { background: var(--ink); }
+.btn-line { border: 1.5px solid var(--ink); color: var(--ink); }
+.btn-line:hover { background: var(--ink); color: var(--slip); }
+.btn-chalk { background: var(--chalk); color: var(--ink); }
+.btn-chalk:hover { background: #fff; }
+.btn-line-light { border: 1.5px solid #c4d0ca; color: #e8efe9; }
+.btn-line-light:hover { background: #e8efe9; color: var(--ink); }
+
+/* ---------- Hero: খাতার লাইন ও লাল মার্জিন ---------- */
+.hero-khata {
+  position: relative;
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0,
+    transparent 35px,
+    rgba(31, 58, 52, 0.08) 35px,
+    rgba(31, 58, 52, 0.08) 36px
+  );
+}
+.hero-khata::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: clamp(0.3rem, 2vw, 2.5rem);
+  width: 1px;
+  background: rgba(200, 55, 45, 0.4);
+}
+
+/* ---------- পরিসংখ্যান: হিসাবের খাতার সারি ---------- */
+.ledger {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-top: 2px solid var(--ink);
+  border-bottom: 1px solid var(--line);
+  background: var(--paper);
+}
+.ledger > div {
+  display: flex;
+  flex-direction: column-reverse;
+  padding: 0.9rem 1rem;
+}
+.ledger > div:nth-child(even) { border-left: 1px solid var(--line); }
+.ledger > div:nth-child(n + 3) { border-top: 1px solid var(--line); }
+.ledger dd {
+  font-family: "Noto Serif Bengali", Georgia, serif;
+  font-weight: 800;
+  font-size: 1.9rem;
+  line-height: 1.2;
+}
+.ledger dt { font-size: 0.9rem; color: var(--muted); }
+
+@media (min-width: 640px) {
+  .ledger { grid-template-columns: repeat(4, 1fr); }
+  .ledger > div { border-left: 0 !important; border-top: 0 !important; }
+  .ledger > div + div { border-left: 1px solid var(--line) !important; }
+  .ledger > div:first-child { padding-left: 0; }
+}
+
+/* ---------- নোটিশ বোর্ড ---------- */
+.board {
+  background: var(--board);
+  background-image: radial-gradient(ellipse at 30% 20%, rgba(255, 255, 255, 0.07), transparent 60%);
+  border: 10px solid #8a6a44;
+  border-radius: 6px;
+  padding: 1.5rem 1.25rem 1.75rem;
+  color: #e8efe9;
+  box-shadow: inset 0 0 40px rgba(0, 0, 0, 0.35), 0 18px 30px -14px rgba(22, 36, 31, 0.5);
+}
+
+.slip {
+  position: relative;
+  display: block;
+  background: var(--slip);
+  color: var(--ink);
+  padding: 1.1rem 1.1rem 0.9rem;
+  border-radius: 2px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.2), 0 8px 14px -4px rgba(0, 0, 0, 0.45);
+  transform: rotate(var(--tilt, 0deg));
+  transition: transform 0.2s;
+}
+.slip:hover { transform: rotate(0deg); }
+.slip--pinned { background: var(--chalk); }
+
+.pin {
+  position: absolute;
+  top: -7px;
+  left: 50%;
+  width: 14px;
+  height: 14px;
+  margin-left: -7px;
+  border-radius: 9999px;
+  background: radial-gradient(circle at 35% 30%, #ff8a7e, var(--red) 55%, #7d1d17);
+  box-shadow: 0 2px 3px rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slip { transition: none; }
+}
+
+/* ---------- নোটিশের তালিকা (নোটিশ পাতা) ---------- */
+.notice-row {
+  display: flex;
+  gap: 1rem;
+  padding: 1.1rem 1.25rem;
+  background: var(--slip);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--board);
+  border-radius: 4px;
+}
+.notice-row--pinned { border-left-color: var(--red); background: #fffdf0; }
+.notice-date {
+  flex: none;
+  width: 3.5rem;
+  text-align: center;
+  line-height: 1.1;
+}
+.notice-date b { display: block; font-size: 1.75rem; font-weight: 800; }
+.notice-date small { display: block; font-size: 0.78rem; color: var(--muted); }
+
+/* ---------- শিক্ষক ও অন্যান্য ---------- */
+.mono {
+  width: 3.5rem;
+  height: 3.5rem;
+  flex: none;
+  border-radius: 4px;
+  background: var(--board);
+  color: var(--chalk);
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 1.6rem;
+}
+
+.cta-band { background: var(--board); color: #e8efe9; }
+
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- ফর্ম ও ট্যাব (ভর্তির পাতা) ---------- */
+.pf-label { display: block; font-weight: 600; font-size: 0.95rem; margin-bottom: 0.35rem; }
+.pf-input {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  background: var(--slip);
+  border: 1.5px solid var(--line);
+  border-radius: 4px;
+  font: inherit;
+  color: var(--ink);
+}
+.pf-input:focus { outline: 2px solid var(--red); outline-offset: 1px; border-color: var(--red); }
+.pf-error { color: var(--red); font-size: 0.85rem; margin-top: 0.3rem; }
+.pf-hint { color: var(--muted); font-size: 0.85rem; margin-top: 0.3rem; }
+/* বটের ফাঁদ: মানুষ দেখে না, বট ভরে ফেলে */
+.pf-hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+
+.tab-bar { display: flex; gap: 1.75rem; border-bottom: 1px solid var(--line); }
+.tab-btn {
+  padding: 0.6rem 0;
+  font-weight: 600;
+  color: var(--muted);
+  border-bottom: 3px solid transparent;
+  margin-bottom: -1px;
+}
+.tab-btn[aria-selected="true"] { color: var(--ink); border-bottom-color: var(--red); }
+
+.status-pill { display: inline-block; padding: 0.15rem 0.8rem; border-radius: 9999px; font-weight: 600; font-size: 0.9rem; }
+.status-pending { background: var(--chalk); color: var(--ink); }
+.status-approved { background: #d9e8de; color: var(--board); }
+.status-rejected { background: #f6dcd9; color: #8f2a22; }
+
+/* ---------- ভেতরের পাতাগুলো (About, Contact...) নতুন রঙে ----------
+   এই পাতাগুলো আগের indigo রঙের ক্লাস ব্যবহার করে। নতুন রঙে বদলে দেওয়া হলো,
+   তাই ফাইলগুলো না ছুঁয়েও পুরো সাইট একই চেহারার। */
+.public-site .text-indigo-600,
+.public-site .text-indigo-700 { color: var(--red); }
+.public-site .bg-indigo-50,
+.public-site .bg-teal-50,
+.public-site .bg-orange-50 { background: #e4ebe6; }
+.public-site .text-teal-700,
+.public-site .text-orange-700 { color: var(--board); }
+.public-site .bg-white { background: var(--slip); }

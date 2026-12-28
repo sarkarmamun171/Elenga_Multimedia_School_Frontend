@@ -1,58 +1,102 @@
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
-const colors = [
-  "bg-indigo-100 text-indigo-700",
-  "bg-teal-100 text-teal-700",
-  "bg-orange-100 text-orange-700",
-  "bg-pink-100 text-pink-700",
-  "bg-cyan-100 text-cyan-700",
-  "bg-amber-100 text-amber-700",
-];
+// ১২৩ -> ১২৩ (বাংলা অঙ্ক), খালি হলে "—"
+export const bn = (n) =>
+  n === null || n === undefined || n === ""
+    ? "—"
+    : Number(n).toLocaleString("bn-BD", { useGrouping: false });
 
-// নামের প্রথম অক্ষর
+// "2026-12-25" -> { day: "২৫", month: "ডিসেম্বর" }
+export function dateParts(str) {
+  const d = new Date(`${str}T00:00:00`);
+  if (Number.isNaN(d.getTime())) return { day: "", month: "" };
+  return {
+    day: d.toLocaleDateString("bn-BD", { day: "numeric" }),
+    month: d.toLocaleDateString("bn-BD", { month: "long" }),
+  };
+}
+
 const initial = (name = "") => name.trim().charAt(0).toUpperCase() || "?";
 
-export function SectionTitle({ eyebrow, title, subtitle }) {
+export function Seal({ name }) {
+  return <span className="seal font-display" aria-hidden="true">{initial(name)}</span>;
+}
+
+// eyebrow আগের পাতাগুলো পাঠায়, কিন্তু নতুন নকশায় আলাদা ছোট লেবেল নেই
+export function SectionTitle({ title, subtitle }) {
   return (
-    <div className="text-center max-w-2xl mx-auto mb-10">
-      {eyebrow && <p className="text-sm font-semibold text-indigo-600 mb-2">{eyebrow}</p>}
-      <h2 className="text-2xl md:text-3xl font-bold text-slate-800">{title}</h2>
-      {subtitle && <p className="mt-3 text-slate-500">{subtitle}</p>}
+    <div className="mb-8 max-w-2xl">
+      <h2 className="font-display font-bold text-2xl md:text-3xl leading-snug">{title}</h2>
+      <span className="block mt-3 h-[3px] w-14 bg-[var(--red)]" />
+      {subtitle && <p className="mt-4 text-[var(--muted)]">{subtitle}</p>}
     </div>
   );
 }
 
+// শিক্ষক পাতার কার্ড
 export function TeacherCard({ teacher }) {
   return (
-    <div className="bg-white rounded-2xl p-6 border border-slate-200 text-center hover:shadow-md transition">
-      <div className={`w-20 h-20 mx-auto rounded-full grid place-items-center text-3xl font-bold ${colors[teacher.id % colors.length]}`}>
-        {initial(teacher.name)}
+    <div className="flex items-center gap-4 p-4 bg-[var(--slip)] border border-[var(--line)] rounded-md">
+      <span className="mono font-display">{initial(teacher.name)}</span>
+      <div className="min-w-0">
+        <p className="font-display font-semibold leading-snug">{teacher.name}</p>
+        {teacher.designation && <p className="text-sm text-[var(--red)] font-medium">{teacher.designation}</p>}
+        {teacher.qualification && <p className="text-sm text-[var(--muted)]">{teacher.qualification}</p>}
       </div>
-      <h3 className="mt-4 font-semibold text-slate-800">{teacher.name}</h3>
-      {teacher.designation && <p className="text-sm text-indigo-600 mt-1">{teacher.designation}</p>}
-      {teacher.qualification && <p className="text-xs text-slate-500 mt-1">{teacher.qualification}</p>}
     </div>
   );
 }
 
-// ক্লিক করলে পুরো নোটিশ খোলে/বন্ধ হয়
-export function NoticeCard({ notice, startOpen = false }) {
-  const [open, setOpen] = useState(startOpen);
+// Home-এর শিক্ষক তালিকার এক সারি
+export function TeacherRow({ teacher }) {
+  return (
+    <div className="grid gap-x-6 gap-y-0.5 py-4 border-b border-[var(--line)] sm:grid-cols-[1.2fr_1fr_1.3fr] sm:items-baseline">
+      <p className="font-display font-semibold text-lg">{teacher.name}</p>
+      <p className="text-[var(--red)] font-medium">{teacher.designation}</p>
+      <p className="text-sm text-[var(--muted)]">{teacher.qualification}</p>
+    </div>
+  );
+}
+
+// Home-এর বোর্ডে পিন করা নোটিশ-কাগজ
+export function NoticeSlip({ notice, tilt = 0 }) {
+  const { day, month } = dateParts(notice.created_at);
+  return (
+    <Link to="/notices" className={`slip ${notice.is_pinned ? "slip--pinned" : ""}`} style={{ "--tilt": `${tilt}deg` }}>
+      <span className="pin" aria-hidden="true" />
+      <p className="font-display font-bold leading-snug">{notice.title}</p>
+      <p className="mt-1 text-sm text-[var(--muted)] clamp-2 whitespace-pre-line">{notice.body}</p>
+      <p className="mt-2 text-xs text-[var(--muted)]">{day} {month}</p>
+    </Link>
+  );
+}
+
+// নোটিশ পাতার তালিকা: চাপলে পুরোটা খোলে
+export function NoticeCard({ notice }) {
+  const [open, setOpen] = useState(false);
+  const { day, month } = dateParts(notice.created_at);
 
   return (
-    <button onClick={() => setOpen(!open)}
-      className={`w-full text-left rounded-2xl p-5 border transition hover:shadow-sm ${
-        notice.is_pinned ? "bg-amber-50/60 border-amber-300" : "bg-white border-slate-200"}`}>
-      <div className="flex items-start justify-between gap-3">
-        <h3 className="font-semibold text-slate-800">{notice.is_pinned && "📌 "}{notice.title}</h3>
-        <span className="text-xs text-slate-400 whitespace-nowrap">{notice.created_at}</span>
-      </div>
-      <p className={`mt-2 text-sm text-slate-600 whitespace-pre-line ${open ? "" : "line-clamp-2"}`}>{notice.body}</p>
-      <p className="mt-2 text-xs text-indigo-600">{open ? "সংক্ষেপ করুন ▲" : "পুরোটা পড়ুন ▼"}</p>
+    <button type="button" onClick={() => setOpen(!open)} aria-expanded={open}
+      className={`notice-row w-full text-left ${notice.is_pinned ? "notice-row--pinned" : ""}`}>
+      <span className="notice-date font-display">
+        <b>{day}</b>
+        <small>{month}</small>
+      </span>
+      <span className="min-w-0 flex-1">
+        <span className="block font-display font-bold leading-snug">{notice.is_pinned && "📌 "}{notice.title}</span>
+        <span className={`block mt-1 text-[var(--muted)] whitespace-pre-line ${open ? "" : "clamp-2"}`}>{notice.body}</span>
+        <span className="block mt-2 text-sm font-medium text-[var(--red)]">{open ? "সংক্ষেপ করুন" : "পুরোটা পড়ুন"}</span>
+      </span>
     </button>
   );
 }
 
 export function EmptyBox({ text }) {
-  return <div className="p-10 bg-white rounded-2xl border border-slate-200 text-center text-slate-400">{text}</div>;
+  return (
+    <div className="p-10 text-center text-[var(--muted)] bg-[var(--slip)] border border-dashed border-[var(--line)] rounded-md">
+      {text}
+    </div>
+  );
 }
