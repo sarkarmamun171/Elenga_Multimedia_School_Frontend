@@ -5,6 +5,7 @@ const empty = {
   name: "", address: "", phone: "", email: "", established_year: "",
   school_code: "ELG", tagline: "", about_text: "",
   principal_name: "", principal_message: "", facebook_url: "",
+  show_results_on_website: false,
 };
 
 const basic = [
@@ -41,6 +42,8 @@ export default function Settings() {
         // null মান input-এ দিলে React warning দেয়, তাই "" করা
         const filled = {};
         Object.keys(empty).forEach((k) => { filled[k] = s[k] ?? empty[k]; });
+        // database থেকে 1/0 আসতে পারে, চেকবক্সের জন্য true/false
+        filled.show_results_on_website = Boolean(s.show_results_on_website);
         setForm(filled);
       })
       .catch(() => setNotice({ type: "error", text: "তথ্য আনা যায়নি।" }))
@@ -48,6 +51,9 @@ export default function Settings() {
   }, []);
 
   const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
+
+  // চেকবক্সের মান value থেকে নয়, checked থেকে আসে
+  const handleToggle = (e) => setForm({ ...form, [e.target.name]: e.target.checked });
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -109,6 +115,29 @@ export default function Settings() {
           <h3 className="font-bold text-slate-800">🌐 ওয়েবসাইটের তথ্য</h3>
           <p className="text-xs text-slate-400 -mt-2">এগুলো লগইন ছাড়া সবাই Home ও পরিচিতি পাতায় দেখবে।</p>
           {website.map(renderField)}
+        </div>
+
+        <div className="bg-white rounded-2xl p-6 border border-slate-200 space-y-3">
+          <h3 className="font-bold text-slate-800">📋 ফল প্রকাশ</h3>
+          <label className="flex items-start gap-3 cursor-pointer">
+            <input
+              type="checkbox"
+              name="show_results_on_website"
+              checked={form.show_results_on_website}
+              onChange={handleToggle}
+              className="mt-1 h-4 w-4 accent-indigo-600"
+            />
+            <span>
+              <span className="block text-sm font-medium text-slate-700">Website-এ ফল দেখার সুবিধা চালু রাখুন</span>
+              <span className="block text-xs text-slate-400 mt-0.5">
+                চালু থাকলে অভিভাবক Class, Roll ও নিজের মোবাইল নম্বর দিয়ে প্রকাশিত ফল দেখতে পারবেন।
+                ফল দেখার সময় পেরোলে এটি বন্ধ করে রাখুন।
+              </span>
+            </span>
+          </label>
+          {errors.show_results_on_website && (
+            <p className="text-xs text-red-600">{errors.show_results_on_website[0]}</p>
+          )}
         </div>
 
         <button type="submit" disabled={saving}

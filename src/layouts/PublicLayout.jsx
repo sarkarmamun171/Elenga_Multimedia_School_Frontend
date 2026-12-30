@@ -12,6 +12,7 @@ const links = [
   { to: "/teachers", label: "শিক্ষকবৃন্দ" },
   { to: "/notices", label: "নোটিশ" },
   { to: "/admission", label: "ভর্তি" },
+  { to: "/result", label: "ফল" },
   { to: "/contact", label: "যোগাযোগ" },
 ];
 

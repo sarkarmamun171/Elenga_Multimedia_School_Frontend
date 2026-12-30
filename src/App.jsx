@@ -40,6 +40,7 @@ import AdminRoutine from './pages/admin/Routine';
 import AdminRoutinePeriods from './pages/admin/RoutinePeriods';
 import StaffRoutine from './pages/staff/Routine';
 import StudentRoutine from './pages/student/Routine';
+import ResultCheck from "./pages/public/ResultCheck";
 
 export default function App() {
   return (
@@ -55,6 +56,7 @@ export default function App() {
             <Route path="/notices" element={<PublicNotices />} />
             <Route path="/contact" element={<Contact />} />
             <Route path="/admission" element={<Admission />} />
+            <Route path="/result" element={<ResultCheck />} />
           </Route>
 
           <Route path="/login" element={<Login />} />

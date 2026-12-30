@@ -255,3 +255,12 @@
 .public-site .text-teal-700,
 .public-site .text-orange-700 { color: var(--board); }
 .public-site .bg-white { background: var(--slip); }
+
+/* ---------- ফল প্রিন্ট: শুধু ফলের স্লিপ ছাপা হবে ---------- */
+@media print {
+  .public-site .site-header,
+  .public-site .site-footer,
+  .public-site .no-print { display: none !important; }
+  .public-site { background: #fff; }
+  .public-site .result-slip { box-shadow: none; border: 1px solid #000; transform: none; }
+}
