@@ -4,16 +4,7 @@ import { useAuth } from "../../context/AuthContext";
 import StatCard from "../../components/StatCard";
 import { taka } from "../../utils/format";
 import RecentNotices from "../../components/RecentNotices";
-import TodayClasses from '../../components/routine/TodayClasses';
-
-
-//===== এখনো নমুনা (মডিউল ১৬: Class Routine-এ আসল হবে) =====
-  <TodayClasses routine={data?.routine} />
-  const currentPeriod = "৩য়";
-
-  {/* এখন */}
-{/*<RecentNotices base="student" />*/}
-// ==============================================
+import TodayClasses from "../../components/routine/TodayClasses";
 
 const gradeStyle = {
   "A+": "bg-green-100 text-green-700",
@@ -29,13 +20,18 @@ export default function StudentDashboard() {
   const { user } = useAuth();
   const [backend, setBackend] = useState("checking");
   const [profile, setProfile] = useState(null);
+  const [routine, setRoutine] = useState(null); // ← নতুন: আজকের ক্লাসের তথ্য
   const [att, setAtt] = useState(null);
   const [res, setRes] = useState(null);
   const [fees, setFees] = useState(null);
 
   useEffect(() => {
     api.get("/student/dashboard")
-      .then((r) => { setProfile(r.data.profile); setBackend("ok"); })
+      .then((r) => {
+        setProfile(r.data.profile);
+        setRoutine(r.data.routine); // ← নতুন
+        setBackend("ok");
+      })
       .catch(() => setBackend("error"));
     api.get("/student/attendance").then((r) => setAtt(r.data)).catch(() => {});
     api.get("/student/results").then((r) => setRes(r.data.results)).catch(() => {});
@@ -46,6 +42,16 @@ export default function StudentDashboard() {
   const nextDue = fees?.invoices?.find((i) => i.due > 0);
   const feeSummary = fees?.summary;
   const feePercent = feeSummary && feeSummary.billed > 0 ? Math.round((feeSummary.paid / feeSummary.billed) * 100) : 0;
+
+  // আজকের ক্লাসের সংখ্যা ও নোট (আসল রুটিন থেকে)
+  const todayCount = routine ? routine.entries.length : null;
+  const todayNote = !routine
+    ? "রুটিনের তথ্য নেই"
+    : !routine.now.is_working_day
+    ? "আজ স্কুল বন্ধ"
+    : todayCount === 0
+    ? "আজ রুটিনে ক্লাস নেই"
+    : routine.now.day_name;
 
   const stats = [
     {
@@ -60,7 +66,12 @@ export default function StudentDashboard() {
       note: latest ? latest.exam : "এখনো ফল প্রকাশিত হয়নি",
       color: "bg-orange-50",
     },
-    { icon: "📚", label: "আজকের ক্লাস", value: "6", note: "নমুনা তথ্য", color: "bg-blue-50" },
+    {
+      icon: "📚", label: "আজকের ক্লাস",
+      value: todayCount ?? "—",
+      note: todayNote,
+      color: "bg-blue-50",
+    },
     {
       icon: "💳", label: "বকেয়া Fees",
       value: feeSummary ? taka(feeSummary.due) : "—",
@@ -88,7 +99,7 @@ export default function StudentDashboard() {
                   <span className="text-xs font-medium bg-white/20 px-3 py-1 rounded-full">Section {profile.section}</span>
                   <span className="text-xs font-medium bg-white/20 px-3 py-1 rounded-full">Roll {profile.roll}</span>
                   {profile.student_code && (
-                  <span className="text-xs font-medium bg-white/20 px-3 py-1 rounded-full">🆔 {profile.student_code}</span>
+                    <span className="text-xs font-medium bg-white/20 px-3 py-1 rounded-full">🆔 {profile.student_code}</span>
                   )}
                 </>
               ) : (
@@ -108,34 +119,10 @@ export default function StudentDashboard() {
         {stats.map((s) => <StatCard key={s.label} {...s} />)}
       </section>
 
-      {/* Routine + Fee + Notice */}
+      {/* আজকের ক্লাস (আসল রুটিন) + Fee + Notice */}
       <section className="grid grid-cols-1 xl:grid-cols-3 gap-5">
-        <div className="xl:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
-          <div className="flex items-center justify-between mb-4">
-            <h3 className="font-bold text-slate-800">আজকের Class Routine <span className="text-xs font-normal text-slate-400">(নমুনা)</span></h3>
-            <span className="text-xs text-slate-400">{profile ? `${profile.class} – ${profile.section}` : ""}</span>
-          </div>
-          <div className="space-y-2">
-            {routine.map((r) => {
-              const isNow = r.period === currentPeriod;
-              return (
-                <div key={r.period}
-                  className={`flex items-center gap-4 p-3 rounded-xl border transition ${isNow ? "bg-orange-50 border-orange-300 shadow-sm" : "bg-white border-slate-200"}`}>
-                  <div className={`w-12 h-12 rounded-xl grid place-items-center text-sm font-bold ${isNow ? "bg-orange-500 text-white" : "bg-slate-100 text-slate-600"}`}>
-                    {r.period}
-                  </div>
-                  <div className="flex-1 min-w-0">
-                    <p className="text-sm font-semibold text-slate-800">{r.subject}</p>
-                    <p className="text-xs text-slate-500">👩‍🏫 {r.teacher}</p>
-                  </div>
-                  <div className="text-right">
-                    <p className="text-xs text-slate-500">{r.time}</p>
-                    {isNow && <span className="text-[11px] font-semibold text-orange-600">● এখন চলছে</span>}
-                  </div>
-                </div>
-              );
-            })}
-          </div>
+        <div className="xl:col-span-2">
+          <TodayClasses routine={routine} />
         </div>
 
         <div className="space-y-5">
@@ -157,7 +144,7 @@ export default function StudentDashboard() {
             )}
           </div>
 
-         <RecentNotices base="student" />
+          <RecentNotices base="student" />
         </div>
       </section>
 

@@ -2,7 +2,6 @@ import { useEffect, useState } from "react";
 import api from "../../api/axios";
 import { useAuth } from "../../context/AuthContext";
 import StatCard from "../../components/StatCard";
-import TodayClasses from "../../components/routine/TodayClasses";
 
 // ===== নমুনা data (পরে API থেকে আসবে) =====
 const initialTasks = [
@@ -45,16 +44,11 @@ export default function StaffDashboard() {
   const [backend, setBackend] = useState("checking");
   const [tasks, setTasks] = useState(initialTasks);
   const [profile, setProfile] = useState(null);
-  const [routine, setRoutine] = useState(null); // ← নতুন: আজকের ক্লাসের তথ্য
 
   // Laravel role middleware পরীক্ষা
   useEffect(() => {
     api.get("/staff/dashboard")
-      .then((res) => {
-        setProfile(res.data.profile);
-        setRoutine(res.data.routine); // ← নতুন
-        setBackend("ok");
-      })
+      .then((res) => { setProfile(res.data.profile); setBackend("ok"); })
       .catch(() => setBackend("error"));
   }, []);
 
@@ -112,13 +106,6 @@ export default function StaffDashboard() {
           <StatCard key={s.label} {...s} />
         ))}
       </section>
-
-      {/* আজকের ক্লাস (আসল রুটিন) — শুধু শিক্ষকদের জন্য */}
-      {profile?.type === "teacher" && (
-        <section>
-          <TodayClasses routine={routine} showSection />
-        </section>
-      )}
 
       {/* Tasks + Quick Actions */}
       <section className="grid grid-cols-1 xl:grid-cols-3 gap-5">
@@ -182,3 +169,46 @@ export default function StaffDashboard() {
                 <span className="text-2xl">{q.icon}</span>
                 <p className="mt-2 text-sm font-semibold text-slate-800">{q.label}</p>
                 <p className="text-xs text-slate-500">{q.desc}</p>
+              </button>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Duty Schedule + Notices */}
+      <section className="grid grid-cols-1 xl:grid-cols-3 gap-5">
+        <div className="xl:col-span-2 bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <h3 className="font-bold text-slate-800 mb-4">আজকের Duty</h3>
+          <ol className="relative border-l-2 border-teal-100 ml-3 space-y-5">
+            {duties.map((d) => (
+              <li key={d.time} className="ml-6">
+                <span className="absolute -left-[9px] w-4 h-4 rounded-full bg-teal-500 border-4 border-white" />
+                <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-1">
+                  <div>
+                    <p className="text-sm font-semibold text-slate-800">{d.title}</p>
+                    <p className="text-xs text-slate-500">📍 {d.place}</p>
+                  </div>
+                  <span className="self-start text-xs font-semibold text-teal-700 bg-teal-50 px-2.5 py-1 rounded-full">
+                    {d.time}
+                  </span>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
+
+        <div className="bg-white rounded-2xl p-6 border border-slate-200 shadow-sm">
+          <h3 className="font-bold text-slate-800 mb-4">📢 Notice</h3>
+          <ul className="space-y-3">
+            {notices.map((n) => (
+              <li key={n.title} className="p-3 rounded-xl bg-slate-50 border border-slate-100">
+                <p className="text-xs text-slate-400 mb-1">{n.date}</p>
+                <p className="text-sm font-medium text-slate-700">{n.title}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </section>
+    </div>
+  );
+}
