@@ -70,7 +70,7 @@ function ResultSlip({ data, onReset }) {
             </table>
 
             <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-              <p className="font-display font-extrabold text-2xl">GPA {bn(Number(result.gpa).toFixed(2))}</p>
+              <p className="font-display font-extrabold text-2xl">GPA {Number(result.gpa).toLocaleString("bn-BD", { minimumFractionDigits: 2, maximumFractionDigits: 2, useGrouping: false })}</p>
               <span className={`status-pill ${passed ? "status-approved" : "status-rejected"}`}>
                 {passed ? "উত্তীর্ণ" : "অকৃতকার্য"}
               </span>
